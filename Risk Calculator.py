@@ -349,12 +349,11 @@ def calculate_probability(data):
     return float(sigmoid(score))
 
 
+YOUDEN_THRESHOLD = 0.388
 def risk_category(prob):
-    if prob < 0.30:
-        return "Low risk", "risk-chip-low", "🟢"
-    if prob < 0.60:
-        return "Intermediate risk", "risk-chip-mid", "🟡"
-    return "High risk", "risk-chip-high", "🔴"
+    if prob < YOUDEN_THRESHOLD:
+        return "Lower risk", "risk-chip-low", "🟢"
+    return "Higher risk", "risk-chip-high", "🔴"
 
 
 def create_group_inputs(group_vars):
