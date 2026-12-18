@@ -2,13 +2,6 @@
 """
 Final LR Risk Calculator - single-file local Streamlit APP\n\nRelease version: publication supplementary calculator
 
-Features:
-1. Single-file version with embedded logistic regression coefficients.
-2. No external model file is required.
-3. UI style adjusted to match the previous calculator layout.
-4. Times New Roman is applied throughout the interface.
-5. No raw patient-level dataset is required.
-
 Run:
 streamlit run "Final_LR_Risk_Calculator_MATCHED_STYLE.py"
 """
@@ -189,7 +182,7 @@ PRETTY_LABELS = {
     "Tumor_Location": "Tumor location",
     "Vocal_Cord_Mobility": "Vocal cord mobility",
     "Clinical_T_Stage": "Clinical T stage",
-    "Postoperative_adjuvant_therapy": "Postoperative adjuvant therapy",
+    "Postoperative_adjuvant_therapy": "Planned adjuvant treatment",
     "Resection_Extent": "Resection extent",
     "Neck_Dissection": "Neck dissection",
     "Minimally_Invasive_Surgery": "Minimally invasive surgery",
@@ -279,8 +272,9 @@ CATEGORY_VALUE_LABELS = {
         "1": "T3/4",
     },
     "Postoperative_adjuvant_therapy": {
-        "0": "No",
-        "1": "Yes",
+        "0": "No adjuvant therapy",
+        "1": "Postoperative radiotherapy alone",
+        "2": "Postoperative chemoradiotherapy",
     },
     "Resection_Extent": {
         "0": "Partial laryngectomy",
@@ -347,7 +341,6 @@ def calculate_probability(data):
                 score += CAT_COEF[coef_key]
 
     return float(sigmoid(score))
-
 
 YOUDEN_THRESHOLD = 0.388
 def risk_category(prob):
