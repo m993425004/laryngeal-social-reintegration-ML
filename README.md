@@ -29,21 +29,21 @@ Predictors selected in ≥70% of bootstrap samples are considered stable.
 
 `03_model_training.py`
 
-Implements eight machine learning algorithms:
+Implements eight machine learning algorithms and their predefined hyperparameter search spaces.
 
-- Logistic regression
-- Decision tree
-- Random forest
-- Support vector machine
-- Gradient boosting
-- XGBoost
-- LightGBM
-- CatBoost
+The module performs repeated nested cross-validation:
 
+Outer loop: fivefold stratified cross-validation repeated five times.
 
-Hyperparameter optimization is performed within the development cohort.
+Inner loop: fivefold cross-validation for hyperparameter optimization.
 
-No class resampling procedures are applied.
+Preprocessing is fitted independently within each training fold.
+
+Outer-fold AUC values are recorded for model performance assessment.
+
+After nested cross-validation, optimal hyperparameters are re-estimated using the entire development cohort.
+
+The module also provides functions for exporting detailed outer-fold results and summary statistics.
 
 
 ### Temporal validation
